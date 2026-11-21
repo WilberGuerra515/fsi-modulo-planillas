@@ -8,6 +8,8 @@ class CatalogoMixin(models.AbstractModel):
     _name = "pla.catalogo.mixin"
     _description = "Estructura común de catálogos SUNAT"
     _abstract = True
+    # Permite buscar un registro del catálogo tanto por su código como por su descripción.
+    _rec_names_search = ["code", "name"]
 
     code = fields.Char(string="Código", required=True, readonly=True, index=True)
     name = fields.Char(string="Descripción", required=True, translate=True)
@@ -37,8 +39,14 @@ class CatalogoMixin(models.AbstractModel):
                     _("La fecha 'Vigente hasta' no puede ser anterior a 'Vigente desde'.")
                 )
 
-    def name_get(self):
-        result = []
+    @api.depends("code", "name")
+    def _compute_display_name(self):
+        # Odoo 17+ ya no usa name_get() para mostrar registros: se usa display_name.
         for record in self:
-            result.append((record.id, "%s - %s" % (record.code, record.name)))
-        return result
+            record.display_name = (
+                "%s - %s" % (record.code, record.name) if record.code else record.name
+            )
+
+    def name_get(self):
+        """Compatibilidad con código y pruebas que aún llaman a name_get()."""
+        return [(record.id, record.display_name) for record in self]
