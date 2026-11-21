@@ -1,0 +1,187 @@
+<odoo>
+    <!-- Datos ficticios. No corresponden a personas ni empresas reales. -->
+
+    <record id="company_demo_a" model="res.company">
+        <field name="name">Empresa Demo A (ficticia)</field>
+        <field name="vat">20999999991</field>
+        <field name="currency_id" ref="base.PEN"/>
+    </record>
+    <record id="company_demo_b" model="res.company">
+        <field name="name">Empresa Demo B (ficticia)</field>
+        <field name="vat">20999999992</field>
+        <field name="currency_id" ref="base.PEN"/>
+    </record>
+
+    <record id="worker_demo_001" model="pla.trabajador">
+        <field name="company_id" ref="company_demo_a"/>
+        <field name="tipo_documento_id" ref="planillas.tdoc_01"/>
+        <field name="num_documento">99999991</field>
+        <field name="nombres">Ana María</field>
+        <field name="apellido_paterno">Quispe</field>
+        <field name="apellido_materno">Rojas</field>
+        <field name="fecha_nacimiento">1992-04-12</field>
+        <field name="sexo">F</field>
+        <field name="direccion">Av. Demo 123, Arequipa</field>
+        <field name="telefono">999111222</field>
+        <field name="email">ana.quispe@example.com</field>
+        <field name="tipo_trabajador_id" ref="planillas.ttipo_21"/>
+        <field name="regimen_pensionario_id" ref="planillas.rp_21"/>
+        <field name="regimen_salud_id" ref="planillas.rs_00"/>
+        <field name="cuspp">A000000001</field>
+    </record>
+
+    <record id="worker_demo_002" model="pla.trabajador">
+        <field name="company_id" ref="company_demo_a"/>
+        <field name="tipo_documento_id" ref="planillas.tdoc_01"/>
+        <field name="num_documento">99999992</field>
+        <field name="nombres">Luis Alberto</field>
+        <field name="apellido_paterno">Huamán</field>
+        <field name="apellido_materno">Pérez</field>
+        <field name="fecha_nacimiento">1988-09-30</field>
+        <field name="sexo">M</field>
+        <field name="telefono">999333444</field>
+        <field name="email">luis.huaman@example.com</field>
+        <field name="tipo_trabajador_id" ref="planillas.ttipo_20"/>
+        <field name="regimen_pensionario_id" ref="planillas.rp_02"/>
+        <field name="regimen_salud_id" ref="planillas.rs_00"/>
+    </record>
+
+    <record id="worker_demo_003" model="pla.trabajador">
+        <field name="company_id" ref="company_demo_a"/>
+        <field name="tipo_documento_id" ref="planillas.tdoc_04"/>
+        <field name="num_documento">CE0000123</field>
+        <field name="nombres">María Elena</field>
+        <field name="apellido_paterno">Torres</field>
+        <field name="apellido_materno">Vega</field>
+        <field name="fecha_nacimiento">1995-01-20</field>
+        <field name="sexo">F</field>
+        <field name="nacionalidad">COL</field>
+        <field name="email">maria.torres@example.com</field>
+        <field name="tipo_trabajador_id" ref="planillas.ttipo_21"/>
+        <field name="regimen_pensionario_id" ref="planillas.rp_24"/>
+        <field name="regimen_salud_id" ref="planillas.rs_01"/>
+        <field name="cuspp">A000000002</field>
+    </record>
+
+    <record id="worker_demo_004" model="pla.trabajador">
+        <field name="company_id" ref="company_demo_b"/>
+        <field name="tipo_documento_id" ref="planillas.tdoc_01"/>
+        <field name="num_documento">99999993</field>
+        <field name="nombres">Carlos Daniel</field>
+        <field name="apellido_paterno">Ramírez</field>
+        <field name="apellido_materno">Soto</field>
+        <field name="fecha_nacimiento">1990-06-05</field>
+        <field name="sexo">M</field>
+        <field name="tipo_trabajador_id" ref="planillas.ttipo_19"/>
+        <field name="regimen_pensionario_id" ref="planillas.rp_02"/>
+        <field name="regimen_salud_id" ref="planillas.rs_00"/>
+    </record>
+
+    <record id="worker_demo_005" model="pla.trabajador">
+        <field name="company_id" ref="company_demo_a"/>
+        <field name="tipo_documento_id" ref="planillas.tdoc_01"/>
+        <field name="num_documento">99999994</field>
+        <field name="nombres">Rosa</field>
+        <field name="apellido_paterno">Mendoza</field>
+        <field name="apellido_materno">Cruz</field>
+        <field name="fecha_nacimiento">1985-11-11</field>
+        <field name="sexo">F</field>
+        <field name="active" eval="False"/>
+        <field name="regimen_pensionario_id" ref="planillas.rp_02"/>
+        <field name="regimen_salud_id" ref="planillas.rs_00"/>
+    </record>
+
+    <record id="contrato_demo_001" model="pla.contrato">
+        <field name="company_id" ref="company_demo_a"/>
+        <field name="trabajador_id" ref="worker_demo_001"/>
+        <field name="tipo_contrato_id" ref="planillas.tc_01"/>
+        <field name="cargo">Analista de Personal</field>
+        <field name="fecha_inicio">2025-01-01</field>
+        <field name="remuneracion_basica">4500.00</field>
+    </record>
+
+    <record id="contrato_demo_002" model="pla.contrato">
+        <field name="company_id" ref="company_demo_a"/>
+        <field name="trabajador_id" ref="worker_demo_002"/>
+        <field name="tipo_contrato_id" ref="planillas.tc_03"/>
+        <field name="cargo">Obrero</field>
+        <field name="fecha_inicio">2025-03-01</field>
+        <field name="fecha_fin">2026-12-15</field>
+        <field name="remuneracion_basica">2500.00</field>
+    </record>
+
+    <record id="contrato_demo_003" model="pla.contrato">
+        <field name="company_id" ref="company_demo_a"/>
+        <field name="trabajador_id" ref="worker_demo_003"/>
+        <field name="tipo_contrato_id" ref="planillas.tc_14"/>
+        <field name="cargo">Consultora</field>
+        <field name="fecha_inicio">2026-09-01</field>
+        <field name="fecha_fin">2027-08-31</field>
+        <field name="remuneracion_basica">6000.00</field>
+    </record>
+
+    <record id="contrato_demo_004" model="pla.contrato">
+        <field name="company_id" ref="company_demo_b"/>
+        <field name="trabajador_id" ref="worker_demo_004"/>
+        <field name="tipo_contrato_id" ref="planillas.tc_01"/>
+        <field name="cargo">Ejecutivo</field>
+        <field name="fecha_inicio">2024-01-01</field>
+        <field name="fecha_fin">2025-12-31</field>
+        <field name="remuneracion_basica">5000.00</field>
+    </record>
+
+    <record id="contrato_demo_005" model="pla.contrato">
+        <field name="company_id" ref="company_demo_a"/>
+        <field name="trabajador_id" ref="worker_demo_005"/>
+        <field name="tipo_contrato_id" ref="planillas.tc_01"/>
+        <field name="cargo">Administradora</field>
+        <field name="fecha_inicio">2023-01-01</field>
+        <field name="fecha_fin">2024-12-31</field>
+        <field name="remuneracion_basica">3000.00</field>
+    </record>
+
+    <record id="pago_demo_001" model="pla.datos_pago">
+        <field name="company_id" ref="company_demo_a"/>
+        <field name="contrato_id" ref="contrato_demo_001"/>
+        <field name="periodicidad_id" ref="planillas.per_1"/>
+        <field name="tipo_pago_id" ref="planillas.tpago_2"/>
+        <field name="currency_id" ref="base.PEN"/>
+        <field name="entidad_financiera_id" ref="planillas.banco_02"/>
+        <field name="numero_cuenta">1234567890</field>
+    </record>
+
+    <record id="pago_demo_002" model="pla.datos_pago">
+        <field name="company_id" ref="company_demo_a"/>
+        <field name="contrato_id" ref="contrato_demo_002"/>
+        <field name="periodicidad_id" ref="planillas.per_2"/>
+        <field name="tipo_pago_id" ref="planillas.tpago_2"/>
+        <field name="currency_id" ref="base.PEN"/>
+        <field name="entidad_financiera_id" ref="planillas.banco_03"/>
+        <field name="cci">00300001234567890123</field>
+    </record>
+
+    <record id="pago_demo_003" model="pla.datos_pago">
+        <field name="company_id" ref="company_demo_a"/>
+        <field name="contrato_id" ref="contrato_demo_003"/>
+        <field name="periodicidad_id" ref="planillas.per_1"/>
+        <field name="tipo_pago_id" ref="planillas.tpago_1"/>
+        <field name="currency_id" ref="base.PEN"/>
+    </record>
+
+    <record id="suspension_demo_001" model="pla.suspension">
+        <field name="company_id" ref="company_demo_a"/>
+        <field name="trabajador_id" ref="worker_demo_002"/>
+        <field name="tipo_suspension_id" ref="planillas.susp_07"/>
+        <field name="fecha_inicio">2026-10-01</field>
+        <field name="fecha_fin">2026-10-05</field>
+        <field name="observacion">Falta no justificada (dato ficticio).</field>
+    </record>
+
+    <record id="baja_demo_001" model="pla.baja">
+        <field name="company_id" ref="company_demo_a"/>
+        <field name="trabajador_id" ref="worker_demo_005"/>
+        <field name="motivo_baja_id" ref="planillas.baja_01"/>
+        <field name="fecha_baja">2024-12-31</field>
+        <field name="observacion">Baja ficticia para demostrar historial.</field>
+    </record>
+</odoo>
