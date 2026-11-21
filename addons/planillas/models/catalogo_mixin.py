@@ -18,8 +18,10 @@ class CatalogoMixin(models.AbstractModel):
     vigente_hasta = fields.Date(string="Vigente hasta")
     validado = fields.Boolean(
         string="Código validado",
-        default=True,
-        help="Indica si el código fue verificado contra la norma vigente.",
+        default=False,
+        help="Marcar solo cuando el código haya sido contrastado contra la "
+        "versión vigente del Anexo 2 de la Planilla Electrónica o de las "
+        "tablas del PLE. Transcribirlo del SQL del squad no cuenta como validación.",
     )
     nota_validacion = fields.Text(string="Observación de validación")
 
