@@ -1,0 +1,61 @@
+<odoo>
+    <!--
+        Reglas globales de empresa: company_ids contiene las empresas seleccionadas
+        por el usuario en el widget multiempresa de Odoo 18. Se aplican a todos los
+        modelos del módulo que tienen company_id obligatorio.
+    -->
+    <record id="rule_trabajador_company" model="ir.rule">
+        <field name="name">Trabajadores: solo empresas activas del usuario</field>
+        <field name="model_id" ref="model_pla_trabajador"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="rule_contrato_company" model="ir.rule">
+        <field name="name">Contratos: solo empresas activas del usuario</field>
+        <field name="model_id" ref="model_pla_contrato"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="rule_datos_pago_company" model="ir.rule">
+        <field name="name">Datos de pago: solo empresas activas del usuario</field>
+        <field name="model_id" ref="model_pla_datos_pago"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="rule_suspension_company" model="ir.rule">
+        <field name="name">Suspensiones: solo empresas activas del usuario</field>
+        <field name="model_id" ref="model_pla_suspension"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="rule_baja_company" model="ir.rule">
+        <field name="name">Bajas: solo empresas activas del usuario</field>
+        <field name="model_id" ref="model_pla_baja"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+</odoo>

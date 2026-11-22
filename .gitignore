@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Odoo
+*.pyc
+.odoo/
+odoo.log
+*.log
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+
+# Docker / volúmenes
+pgdata/
+odoo_data/
+docker-compose.override.yml
+
+# Editores / sistema
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporal
+.tmp/
+tmp/
+*.tmp
+
+# No ignorar evidencias de pruebas versionadas
+!tests/evidencia/
