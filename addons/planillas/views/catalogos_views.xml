@@ -1,0 +1,251 @@
+<odoo>
+    <!-- Menú raíz del módulo. Las demás vistas lo reutilizan. -->
+    <menuitem id="menu_planillas_root" name="Planillas" sequence="60"
+              groups="planillas.group_planillas_consulta"/>
+
+    <menuitem id="menu_catalogos" name="Catálogos" parent="menu_planillas_root" sequence="90"/>
+
+    <!-- Tipos de documento -->
+    <record id="view_tipo_documento_list" model="ir.ui.view">
+        <field name="name">pla.tipo_documento.list</field>
+        <field name="model">pla.tipo_documento</field>
+        <field name="arch" type="xml">
+            <list string="Tipos de documento">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="cod_ple"/>
+                <field name="longitud" optional="hide"/>
+                <field name="validado" optional="show"/>
+                <field name="active" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_tipo_documento_form" model="ir.ui.view">
+        <field name="name">pla.tipo_documento.form</field>
+        <field name="model">pla.tipo_documento</field>
+        <field name="arch" type="xml">
+            <form string="Tipo de documento">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Descripción del catálogo"/></h1>
+                    </div>
+                    <group>
+                        <group string="Códigos">
+                            <field name="code"/>
+                            <field name="cod_ple"/>
+                        </group>
+                        <group string="Formato">
+                            <field name="longitud"/>
+                            <field name="tipo_longitud"/>
+                            <field name="tipo_caracter"/>
+                        </group>
+                    </group>
+                    <group string="Vigencia y validación">
+                        <field name="vigente_desde"/>
+                        <field name="vigente_hasta"/>
+                        <field name="validado"/>
+                        <field name="active"/>
+                        <field name="nota_validacion" invisible="not validado"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_tipo_documento" model="ir.actions.act_window">
+        <field name="name">Tipos de documento</field>
+        <field name="res_model">pla.tipo_documento</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_tipo_documento" name="Tipos de documento" parent="menu_catalogos" action="action_tipo_documento" sequence="10"/>
+
+    <!-- Catálogos simples: lista, formulario y acción -->
+    <record id="view_tipo_trabajador_list" model="ir.ui.view">
+        <field name="name">pla.tipo_trabajador.list</field>
+        <field name="model">pla.tipo_trabajador</field>
+        <field name="arch" type="xml">
+            <list string="Tipos de trabajador"><field name="code"/><field name="name"/><field name="validado" optional="hide"/><field name="active" optional="show"/></list>
+        </field>
+    </record>
+    <record id="view_tipo_trabajador_form" model="ir.ui.view">
+        <field name="name">pla.tipo_trabajador.form</field>
+        <field name="model">pla.tipo_trabajador</field>
+        <field name="arch" type="xml">
+            <form string="Tipo de trabajador"><sheet><group><field name="code"/><field name="name"/></group><group string="Vigencia y validación"><field name="vigente_desde"/><field name="vigente_hasta"/><field name="validado"/><field name="active"/><field name="nota_validacion" invisible="not validado"/></group></sheet></form>
+        </field>
+    </record>
+    <record id="action_tipo_trabajador" model="ir.actions.act_window">
+        <field name="name">Tipos de trabajador</field><field name="res_model">pla.tipo_trabajador</field><field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_tipo_trabajador" name="Tipos de trabajador" parent="menu_catalogos" action="action_tipo_trabajador" sequence="20"/>
+
+    <record id="view_regimen_pensionario_list" model="ir.ui.view">
+        <field name="name">pla.regimen_pensionario.list</field>
+        <field name="model">pla.regimen_pensionario</field>
+        <field name="arch" type="xml">
+            <list string="Regímenes pensionarios"><field name="code"/><field name="name"/><field name="sistema"/><field name="active" optional="show"/></list>
+        </field>
+    </record>
+    <record id="view_regimen_pensionario_form" model="ir.ui.view">
+        <field name="name">pla.regimen_pensionario.form</field>
+        <field name="model">pla.regimen_pensionario</field>
+        <field name="arch" type="xml">
+            <form string="Régimen pensionario"><sheet><group><field name="code"/><field name="name"/><field name="sistema"/></group><group string="Vigencia y validación"><field name="vigente_desde"/><field name="vigente_hasta"/><field name="validado"/><field name="active"/><field name="nota_validacion" invisible="not validado"/></group></sheet></form>
+        </field>
+    </record>
+    <record id="action_regimen_pensionario" model="ir.actions.act_window">
+        <field name="name">Regímenes pensionarios</field><field name="res_model">pla.regimen_pensionario</field><field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_regimen_pensionario" name="Regímenes pensionarios" parent="menu_catalogos" action="action_regimen_pensionario" sequence="30"/>
+
+    <record id="view_tipo_contrato_list" model="ir.ui.view">
+        <field name="name">pla.tipo_contrato.list</field>
+        <field name="model">pla.tipo_contrato</field>
+        <field name="arch" type="xml">
+            <list string="Tipos de contrato"><field name="code"/><field name="name"/><field name="plazo_fijo" optional="show"/><field name="active" optional="show"/></list>
+        </field>
+    </record>
+    <record id="view_tipo_contrato_form" model="ir.ui.view">
+        <field name="name">pla.tipo_contrato.form</field>
+        <field name="model">pla.tipo_contrato</field>
+        <field name="arch" type="xml">
+            <form string="Tipo de contrato"><sheet><group><field name="code"/><field name="name"/><field name="plazo_fijo"/></group><group string="Vigencia y validación"><field name="vigente_desde"/><field name="vigente_hasta"/><field name="validado"/><field name="active"/><field name="nota_validacion" invisible="not validado"/></group></sheet></form>
+        </field>
+    </record>
+    <record id="action_tipo_contrato" model="ir.actions.act_window">
+        <field name="name">Tipos de contrato</field><field name="res_model">pla.tipo_contrato</field><field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_tipo_contrato" name="Tipos de contrato" parent="menu_catalogos" action="action_tipo_contrato" sequence="40"/>
+
+    <record id="view_periodicidad_list" model="ir.ui.view">
+        <field name="name">pla.periodicidad.list</field>
+        <field name="model">pla.periodicidad</field>
+        <field name="arch" type="xml">
+            <list string="Periodicidades"><field name="code"/><field name="name"/><field name="active" optional="show"/></list>
+        </field>
+    </record>
+    <record id="view_periodicidad_form" model="ir.ui.view">
+        <field name="name">pla.periodicidad.form</field>
+        <field name="model">pla.periodicidad</field>
+        <field name="arch" type="xml">
+            <form string="Periodicidad de pago"><sheet><group><field name="code"/><field name="name"/></group><group string="Vigencia y validación"><field name="vigente_desde"/><field name="vigente_hasta"/><field name="validado"/><field name="active"/><field name="nota_validacion" invisible="not validado"/></group></sheet></form>
+        </field>
+    </record>
+    <record id="action_periodicidad" model="ir.actions.act_window">
+        <field name="name">Periodicidades de pago</field><field name="res_model">pla.periodicidad</field><field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_periodicidad" name="Periodicidades" parent="menu_catalogos" action="action_periodicidad" sequence="50"/>
+
+    <record id="view_tipo_pago_list" model="ir.ui.view">
+        <field name="name">pla.tipo_pago.list</field>
+        <field name="model">pla.tipo_pago</field>
+        <field name="arch" type="xml">
+            <list string="Tipos de pago"><field name="code"/><field name="name"/><field name="active" optional="show"/></list>
+        </field>
+    </record>
+    <record id="view_tipo_pago_form" model="ir.ui.view">
+        <field name="name">pla.tipo_pago.form</field>
+        <field name="model">pla.tipo_pago</field>
+        <field name="arch" type="xml">
+            <form string="Tipo de pago"><sheet><group><field name="code"/><field name="name"/></group><group string="Vigencia y validación"><field name="vigente_desde"/><field name="vigente_hasta"/><field name="validado"/><field name="active"/><field name="nota_validacion" invisible="not validado"/></group></sheet></form>
+        </field>
+    </record>
+    <record id="action_tipo_pago" model="ir.actions.act_window">
+        <field name="name">Tipos de pago</field><field name="res_model">pla.tipo_pago</field><field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_tipo_pago" name="Tipos de pago" parent="menu_catalogos" action="action_tipo_pago" sequence="60"/>
+
+    <record id="view_motivo_baja_list" model="ir.ui.view">
+        <field name="name">pla.motivo_baja.list</field>
+        <field name="model">pla.motivo_baja</field>
+        <field name="arch" type="xml">
+            <list string="Motivos de baja"><field name="code"/><field name="name"/><field name="validado"/><field name="active" optional="show"/></list>
+        </field>
+    </record>
+    <record id="view_motivo_baja_form" model="ir.ui.view">
+        <field name="name">pla.motivo_baja.form</field>
+        <field name="model">pla.motivo_baja</field>
+        <field name="arch" type="xml">
+            <form string="Motivo de baja"><sheet><group><field name="code"/><field name="name"/></group><group string="Vigencia y validación"><field name="vigente_desde"/><field name="vigente_hasta"/><field name="validado"/><field name="active"/><field name="nota_validacion" invisible="not validado"/></group></sheet></form>
+        </field>
+    </record>
+    <record id="action_motivo_baja" model="ir.actions.act_window">
+        <field name="name">Motivos de baja</field><field name="res_model">pla.motivo_baja</field><field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_motivo_baja" name="Motivos de baja" parent="menu_catalogos" action="action_motivo_baja" sequence="70"/>
+
+    <record id="view_tipo_suspension_list" model="ir.ui.view">
+        <field name="name">pla.tipo_suspension.list</field>
+        <field name="model">pla.tipo_suspension</field>
+        <field name="arch" type="xml">
+            <list string="Tipos de suspensión"><field name="code"/><field name="name"/><field name="tipo"/><field name="validado"/><field name="active" optional="show"/></list>
+        </field>
+    </record>
+    <record id="view_tipo_suspension_form" model="ir.ui.view">
+        <field name="name">pla.tipo_suspension.form</field>
+        <field name="model">pla.tipo_suspension</field>
+        <field name="arch" type="xml">
+            <form string="Tipo de suspensión"><sheet><group><field name="code"/><field name="name"/><field name="tipo"/></group><group string="Vigencia y validación"><field name="vigente_desde"/><field name="vigente_hasta"/><field name="validado"/><field name="active"/><field name="nota_validacion" invisible="not validado"/></group></sheet></form>
+        </field>
+    </record>
+    <record id="action_tipo_suspension" model="ir.actions.act_window">
+        <field name="name">Tipos de suspensión</field><field name="res_model">pla.tipo_suspension</field><field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_tipo_suspension" name="Tipos de suspensión" parent="menu_catalogos" action="action_tipo_suspension" sequence="80"/>
+
+    <record id="view_concepto_list" model="ir.ui.view">
+        <field name="name">pla.concepto.list</field>
+        <field name="model">pla.concepto</field>
+        <field name="arch" type="xml">
+            <list string="Conceptos SUNAT"><field name="code"/><field name="name"/><field name="tipo_concepto"/><field name="active" optional="show"/></list>
+        </field>
+    </record>
+    <record id="view_concepto_form" model="ir.ui.view">
+        <field name="name">pla.concepto.form</field>
+        <field name="model">pla.concepto</field>
+        <field name="arch" type="xml">
+            <form string="Concepto SUNAT"><sheet><group><field name="code"/><field name="name"/><field name="tipo_concepto"/></group><group string="Afectaciones"><field name="afecto_essalud"/><field name="afecto_onp"/><field name="afecto_afp"/><field name="afecto_quinta"/></group><group string="Vigencia y validación"><field name="vigente_desde"/><field name="vigente_hasta"/><field name="validado"/><field name="active"/><field name="nota_validacion" invisible="not validado"/></group></sheet></form>
+        </field>
+    </record>
+    <record id="action_concepto" model="ir.actions.act_window">
+        <field name="name">Conceptos SUNAT</field><field name="res_model">pla.concepto</field><field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_concepto" name="Conceptos SUNAT" parent="menu_catalogos" action="action_concepto" sequence="90"/>
+
+    <record id="view_regimen_salud_list" model="ir.ui.view">
+        <field name="name">pla.regimen_salud.list</field>
+        <field name="model">pla.regimen_salud</field>
+        <field name="arch" type="xml">
+            <list string="Regímenes de salud"><field name="code"/><field name="name"/><field name="active" optional="show"/></list>
+        </field>
+    </record>
+    <record id="view_regimen_salud_form" model="ir.ui.view">
+        <field name="name">pla.regimen_salud.form</field>
+        <field name="model">pla.regimen_salud</field>
+        <field name="arch" type="xml">
+            <form string="Régimen de salud"><sheet><group><field name="code"/><field name="name"/></group><group string="Vigencia y validación"><field name="vigente_desde"/><field name="vigente_hasta"/><field name="validado"/><field name="active"/><field name="nota_validacion" invisible="not validado"/></group></sheet></form>
+        </field>
+    </record>
+    <record id="action_regimen_salud" model="ir.actions.act_window">
+        <field name="name">Regímenes de salud</field><field name="res_model">pla.regimen_salud</field><field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_regimen_salud" name="Regímenes de salud" parent="menu_catalogos" action="action_regimen_salud" sequence="100"/>
+
+    <record id="view_entidad_financiera_list" model="ir.ui.view">
+        <field name="name">pla.entidad_financiera.list</field>
+        <field name="model">pla.entidad_financiera</field>
+        <field name="arch" type="xml">
+            <list string="Entidades financieras"><field name="code"/><field name="name"/><field name="active" optional="show"/></list>
+        </field>
+    </record>
+    <record id="view_entidad_financiera_form" model="ir.ui.view">
+        <field name="name">pla.entidad_financiera.form</field>
+        <field name="model">pla.entidad_financiera</field>
+        <field name="arch" type="xml">
+            <form string="Entidad financiera"><sheet><group><field name="code"/><field name="name"/><field name="cod_tabla36"/></group><group string="Vigencia y validación"><field name="vigente_desde"/><field name="vigente_hasta"/><field name="validado"/><field name="active"/><field name="nota_validacion" invisible="not validado"/></group></sheet></form>
+        </field>
+    </record>
+    <record id="action_entidad_financiera" model="ir.actions.act_window">
+        <field name="name">Entidades financieras</field><field name="res_model">pla.entidad_financiera</field><field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_entidad_financiera" name="Entidades financieras" parent="menu_catalogos" action="action_entidad_financiera" sequence="110"/>
+</odoo>

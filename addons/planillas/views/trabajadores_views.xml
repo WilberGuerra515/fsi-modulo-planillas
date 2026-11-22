@@ -1,0 +1,127 @@
+<odoo>
+    <record id="view_trabajador_list" model="ir.ui.view">
+        <field name="name">pla.trabajador.list</field>
+        <field name="model">pla.trabajador</field>
+        <field name="arch" type="xml">
+            <list string="Trabajadores" decoration-muted="not active">
+                <field name="name"/>
+                <field name="num_documento"/>
+                <field name="tipo_documento_id"/>
+                <field name="company_id" optional="hide"/>
+                <field name="tipo_trabajador_id" optional="hide"/>
+                <field name="estado_laboral"/>
+                <field name="active" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_trabajador_form" model="ir.ui.view">
+        <field name="name">pla.trabajador.form</field>
+        <field name="model">pla.trabajador</field>
+        <field name="arch" type="xml">
+            <form string="Trabajador">
+                <header>
+                    <button name="action_archive" type="object" string="Archivar"
+                            icon="fa-archive" invisible="not active"
+                            confirm="¿Archivar este trabajador? El historial se conserva."/>
+                    <button name="action_unarchive" type="object" string="Reactivar"
+                            icon="fa-undo" invisible="active"/>
+                    <button name="action_ver_contratos" type="object"
+                            string="Ver contratos" icon="fa-file-text-o"/>
+                    <button name="action_ver_suspensiones" type="object"
+                            string="Ver suspensiones" icon="fa-pause-circle"/>
+                    <button name="action_ver_bajas" type="object"
+                            string="Ver bajas" icon="fa-sign-out"/>
+                    <field name="estado_laboral" widget="statusbar" readonly="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <notebook>
+                        <page string="Identificación" name="identificacion">
+                            <group>
+                                <group string="Empresa y documento">
+                                    <field name="company_id"/>
+                                    <field name="tipo_documento_id"/>
+                                    <field name="num_documento"/>
+                                </group>
+                                <group string="Datos personales">
+                                    <field name="fecha_nacimiento"/>
+                                    <field name="sexo"/>
+                                    <field name="nacionalidad"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Nombres y contacto" name="contacto">
+                            <group>
+                                <group string="Nombres">
+                                    <field name="nombres"/>
+                                    <field name="apellido_paterno"/>
+                                    <field name="apellido_materno"/>
+                                </group>
+                                <group string="Contacto">
+                                    <field name="direccion"/>
+                                    <field name="telefono" placeholder="9XXXXXXXX"/>
+                                    <field name="email" placeholder="nombre@correo.com"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Información laboral" name="laboral">
+                            <group>
+                                <group string="Condición">
+                                    <field name="tipo_trabajador_id"/>
+                                    <field name="regimen_salud_id"/>
+                                </group>
+                                <group string="Pensiones">
+                                    <field name="regimen_pensionario_id"/>
+                                    <field name="cuspp" placeholder="CUSPP (solo AFP)"/>
+                                </group>
+                            </group>
+                            <div class="alert alert-info" role="status">
+                                El estado laboral se actualiza al registrar o anular una baja.
+                                Para finalizar la relación, use el menú <strong>Bajas</strong>.
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_trabajador_search" model="ir.ui.view">
+        <field name="name">pla.trabajador.search</field>
+        <field name="model">pla.trabajador</field>
+        <field name="arch" type="xml">
+            <search string="Buscar trabajadores">
+                <field name="name" string="Trabajador"/>
+                <field name="num_documento" string="Número de documento"/>
+                <field name="company_id"/>
+                <filter name="activos" string="Activos" domain="[('active', '=', True)]"/>
+                <filter name="archivados" string="Archivados" domain="[('active', '=', False)]"/>
+                <separator/>
+                <filter name="baja" string="Dados de baja" domain="[('estado_laboral', '=', 'baja')]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_company" string="Empresa" context="{'group_by': 'company_id'}"/>
+                    <filter name="group_estado" string="Estado laboral" context="{'group_by': 'estado_laboral'}"/>
+                    <filter name="group_tipo" string="Tipo de trabajador" context="{'group_by': 'tipo_trabajador_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_trabajador" model="ir.actions.act_window">
+        <field name="name">Trabajadores</field>
+        <field name="res_model">pla.trabajador</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_trabajador_search"/>
+        <field name="context">{'search_default_activos': 1}</field>
+        <field name="help" type="html">
+            <p>Registre, busque, edite y archive trabajadores. El número de documento es único por empresa.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_trabajador" name="Trabajadores" parent="menu_planillas_root"
+              action="action_trabajador" sequence="10"/>
+</odoo>
