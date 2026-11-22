@@ -1,0 +1,56 @@
+<odoo>
+    <!--
+        Usuarios ficticios para probar los cuatro perfiles. No se guardan
+        contraseñas: el administrador debe asignarlas manualmente después de
+        instalar el módulo. Las empresas son las creadas en demo_data.xml.
+    -->
+    <record id="user_admin_planillas" model="res.users">
+        <field name="name">Administrador Planillas (demo)</field>
+        <field name="login">admin_planillas</field>
+        <field name="email">admin_planillas@example.com</field>
+        <field name="company_id" ref="company_demo_a"/>
+        <field name="company_ids" eval="[(6, 0, [ref('company_demo_a'), ref('company_demo_b')])]"/>
+        <field name="groups_id" eval="[(6, 0, [
+            ref('base.group_user'),
+            ref('base.group_system'),
+            ref('base.group_multi_company'),
+            ref('planillas.group_planillas_admin'),
+        ])]"/>
+    </record>
+
+    <record id="user_jefe_planillas" model="res.users">
+        <field name="name">Jefe de Personal (demo)</field>
+        <field name="login">jefe_planillas</field>
+        <field name="email">jefe_planillas@example.com</field>
+        <field name="company_id" ref="company_demo_a"/>
+        <field name="company_ids" eval="[(6, 0, [ref('company_demo_a')])]"/>
+        <field name="groups_id" eval="[(6, 0, [
+            ref('base.group_user'),
+            ref('planillas.group_planillas_jefe'),
+        ])]"/>
+    </record>
+
+    <record id="user_analista_planillas" model="res.users">
+        <field name="name">Analista de Planillas (demo)</field>
+        <field name="login">analista_planillas</field>
+        <field name="email">analista_planillas@example.com</field>
+        <field name="company_id" ref="company_demo_a"/>
+        <field name="company_ids" eval="[(6, 0, [ref('company_demo_a')])]"/>
+        <field name="groups_id" eval="[(6, 0, [
+            ref('base.group_user'),
+            ref('planillas.group_planillas_analista'),
+        ])]"/>
+    </record>
+
+    <record id="user_consulta_planillas" model="res.users">
+        <field name="name">Usuario de Consulta (demo)</field>
+        <field name="login">consulta_planillas</field>
+        <field name="email">consulta_planillas@example.com</field>
+        <field name="company_id" ref="company_demo_b"/>
+        <field name="company_ids" eval="[(6, 0, [ref('company_demo_b')])]"/>
+        <field name="groups_id" eval="[(6, 0, [
+            ref('base.group_user'),
+            ref('planillas.group_planillas_consulta'),
+        ])]"/>
+    </record>
+</odoo>
