@@ -1,0 +1,9 @@
+<odoo noupdate="1">
+    <!-- Odoo trae PEN y USD desactivados por defecto; el MVP los habilita. -->
+    <record id="base.PEN" model="res.currency">
+        <field name="active" eval="True"/>
+    </record>
+    <record id="base.USD" model="res.currency">
+        <field name="active" eval="True"/>
+    </record>
+</odoo>
