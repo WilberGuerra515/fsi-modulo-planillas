@@ -1,0 +1,51 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: fsi-planilla-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-fsi_planilla}
+      POSTGRES_USER: ${POSTGRES_USER:-fsi_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD en .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - fsi
+
+  odoo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fsi-planilla-odoo
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: ${DB_HOST:-db}
+      DB_PORT: ${DB_PORT:-5432}
+      DB_NAME: ${DB_NAME:-fsi_planilla}
+      DB_USER: ${DB_USER:-fsi_user}
+      DB_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD en .env}
+      ODOO_ADMIN_PASSWORD: ${ODOO_ADMIN_PASSWORD:-}
+    ports:
+      - "${ODOO_PORT:-8069}:8069"
+    volumes:
+      - ./addons:/mnt/extra-addons
+      - odoo_data:/var/lib/odoo
+    command: []
+    networks:
+      - fsi
+
+volumes:
+  pgdata:
+  odoo_data:
+
+networks:
+  fsi:
+    driver: bridge

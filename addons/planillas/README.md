@@ -1,6 +1,7 @@
 # planillas
 
-Módulo instalable de Odoo Community 18.0 para el proyecto FSI-Planilla.
+Módulo instalable de Odoo Community 18.0 para el proyecto
+`fsi-modulo-planillas`.
 
 ## Propósito
 

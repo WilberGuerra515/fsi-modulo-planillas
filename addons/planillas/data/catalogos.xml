@@ -1,0 +1,326 @@
+<odoo noupdate="1">
+    <!-- Códigos transcritos de planillas_tregistro_propuesta.sql. No se inventan códigos. -->
+
+    <!-- Planilla Tabla 3 / PLE Tabla 2 -->
+    <record id="tdoc_01" model="pla.tipo_documento">
+        <field name="code">01</field>
+        <field name="cod_ple">1</field>
+        <field name="name">DOCUMENTO NACIONAL DE IDENTIDAD (DNI)</field>
+        <field name="longitud">8</field>
+        <field name="tipo_longitud">F</field>
+        <field name="tipo_caracter">N</field>
+    </record>
+    <record id="tdoc_04" model="pla.tipo_documento">
+        <field name="code">04</field>
+        <field name="cod_ple">4</field>
+        <field name="name">CARNÉ DE EXTRANJERÍA</field>
+        <field name="longitud">12</field>
+        <field name="tipo_longitud">V</field>
+        <field name="tipo_caracter">A</field>
+    </record>
+    <record id="tdoc_07" model="pla.tipo_documento">
+        <field name="code">07</field>
+        <field name="cod_ple">7</field>
+        <field name="name">PASAPORTE</field>
+        <field name="longitud">12</field>
+        <field name="tipo_longitud">V</field>
+        <field name="tipo_caracter">A</field>
+    </record>
+    <record id="tdoc_11" model="pla.tipo_documento">
+        <field name="code">11</field>
+        <field name="name">PARTIDA DE NACIMIENTO</field>
+        <field name="longitud">15</field>
+        <field name="tipo_longitud">V</field>
+        <field name="tipo_caracter">A</field>
+        <field name="nota_validacion">Sin código PLE según el SQL entregado.</field>
+    </record>
+    <record id="tdoc_r6" model="pla.tipo_documento">
+        <field name="code">R6</field>
+        <field name="cod_ple">6</field>
+        <field name="name">REGISTRO ÚNICO DE CONTRIBUYENTES (RUC)</field>
+        <field name="longitud">11</field>
+        <field name="tipo_longitud">F</field>
+        <field name="tipo_caracter">N</field>
+        <field name="nota_validacion">Catálogo homologado. El SQL entregado indica que RUC no es válido como documento del trabajador.</field>
+    </record>
+
+    <!-- Planilla Tabla 8 -->
+    <record id="ttipo_19" model="pla.tipo_trabajador">
+        <field name="code">19</field><field name="name">EJECUTIVO</field>
+    </record>
+    <record id="ttipo_20" model="pla.tipo_trabajador">
+        <field name="code">20</field><field name="name">OBRERO</field>
+    </record>
+    <record id="ttipo_21" model="pla.tipo_trabajador">
+        <field name="code">21</field><field name="name">EMPLEADO</field>
+    </record>
+    <record id="ttipo_67" model="pla.tipo_trabajador">
+        <field name="code">67</field><field name="name">RÉGIMEN ESPECIAL D.LEG. 1057 - CAS</field>
+    </record>
+
+    <!-- Planilla Tabla 11 -->
+    <record id="rp_02" model="pla.regimen_pensionario">
+        <field name="code">02</field>
+        <field name="name">DECRETO LEY 19990 - SNP - ONP</field>
+        <field name="sistema">SNP</field>
+    </record>
+    <record id="rp_21" model="pla.regimen_pensionario">
+        <field name="code">21</field><field name="name">SPP INTEGRA</field><field name="sistema">SPP</field>
+    </record>
+    <record id="rp_23" model="pla.regimen_pensionario">
+        <field name="code">23</field><field name="name">SPP PROFUTURO</field><field name="sistema">SPP</field>
+    </record>
+    <record id="rp_24" model="pla.regimen_pensionario">
+        <field name="code">24</field><field name="name">SPP PRIMA</field><field name="sistema">SPP</field>
+    </record>
+    <record id="rp_25" model="pla.regimen_pensionario">
+        <field name="code">25</field><field name="name">SPP HABITAT</field><field name="sistema">SPP</field>
+    </record>
+
+    <!-- Planilla Tabla 12 -->
+    <record id="tc_01" model="pla.tipo_contrato">
+        <field name="code">01</field><field name="name">A PLAZO INDETERMINADO</field>
+    </record>
+    <record id="tc_02" model="pla.tipo_contrato">
+        <field name="code">02</field><field name="name">A TIEMPO PARCIAL</field>
+    </record>
+    <record id="tc_03" model="pla.tipo_contrato">
+        <field name="code">03</field><field name="name">POR INICIO O INCREMENTO DE ACTIVIDAD</field>
+        <field name="plazo_fijo" eval="True"/>
+    </record>
+    <record id="tc_04" model="pla.tipo_contrato">
+        <field name="code">04</field><field name="name">POR NECESIDADES DEL MERCADO</field>
+        <field name="plazo_fijo" eval="True"/>
+    </record>
+    <record id="tc_09" model="pla.tipo_contrato">
+        <field name="code">09</field><field name="name">PARA OBRA DETERMINADA O SERVICIO ESPECÍFICO</field>
+        <field name="plazo_fijo" eval="True"/>
+    </record>
+    <record id="tc_14" model="pla.tipo_contrato">
+        <field name="code">14</field><field name="name">ADMINISTRATIVO DE SERVICIOS - D.LEG. 1057</field>
+        <field name="plazo_fijo" eval="True"/>
+    </record>
+
+    <!-- Planilla Tabla 13 -->
+    <record id="per_1" model="pla.periodicidad">
+        <field name="code">1</field><field name="name">MENSUAL</field>
+    </record>
+    <record id="per_2" model="pla.periodicidad">
+        <field name="code">2</field><field name="name">QUINCENAL</field>
+    </record>
+    <record id="per_3" model="pla.periodicidad">
+        <field name="code">3</field><field name="name">SEMANAL</field>
+    </record>
+    <record id="per_4" model="pla.periodicidad">
+        <field name="code">4</field><field name="name">DIARIA</field>
+    </record>
+    <record id="per_5" model="pla.periodicidad">
+        <field name="code">5</field><field name="name">OTROS</field>
+    </record>
+
+    <!-- Planilla Tabla 16 -->
+    <record id="tpago_1" model="pla.tipo_pago">
+        <field name="code">1</field><field name="name">EFECTIVO</field>
+    </record>
+    <record id="tpago_2" model="pla.tipo_pago">
+        <field name="code">2</field><field name="name">DEPÓSITO EN CUENTA</field>
+    </record>
+    <record id="tpago_3" model="pla.tipo_pago">
+        <field name="code">3</field><field name="name">OTROS</field>
+    </record>
+
+    <!-- Planilla Tabla 17 - VALIDAR -->
+    <record id="baja_01" model="pla.motivo_baja">
+        <field name="code">01</field><field name="name">RENUNCIA</field>
+        <field name="validado" eval="False"/>
+        <field name="nota_validacion">Tabla 17 marcada [VALIDAR] en la documentación del squad.</field>
+    </record>
+    <record id="baja_02" model="pla.motivo_baja">
+        <field name="code">02</field><field name="name">RENUNCIA CON INCENTIVOS</field>
+        <field name="validado" eval="False"/>
+        <field name="nota_validacion">Tabla 17 marcada [VALIDAR] en la documentación del squad.</field>
+    </record>
+    <record id="baja_03" model="pla.motivo_baja">
+        <field name="code">03</field><field name="name">DESPIDO O DESTITUCIÓN</field>
+        <field name="validado" eval="False"/>
+        <field name="nota_validacion">Tabla 17 marcada [VALIDAR] en la documentación del squad.</field>
+    </record>
+    <record id="baja_04" model="pla.motivo_baja">
+        <field name="code">04</field><field name="name">CESE COLECTIVO</field>
+        <field name="validado" eval="False"/>
+        <field name="nota_validacion">Tabla 17 marcada [VALIDAR] en la documentación del squad.</field>
+    </record>
+    <record id="baja_05" model="pla.motivo_baja">
+        <field name="code">05</field><field name="name">JUBILACIÓN</field>
+        <field name="validado" eval="False"/>
+        <field name="nota_validacion">Tabla 17 marcada [VALIDAR] en la documentación del squad.</field>
+    </record>
+    <record id="baja_06" model="pla.motivo_baja">
+        <field name="code">06</field><field name="name">INVALIDEZ</field>
+        <field name="validado" eval="False"/>
+        <field name="nota_validacion">Tabla 17 marcada [VALIDAR] en la documentación del squad.</field>
+    </record>
+    <record id="baja_07" model="pla.motivo_baja">
+        <field name="code">07</field><field name="name">TERMINACIÓN DE LA OBRA O SERVICIO / VENCIMIENTO DEL PLAZO</field>
+        <field name="validado" eval="False"/>
+        <field name="nota_validacion">Tabla 17 marcada [VALIDAR] en la documentación del squad.</field>
+    </record>
+    <record id="baja_08" model="pla.motivo_baja">
+        <field name="code">08</field><field name="name">MUTUO DISENSO</field>
+        <field name="validado" eval="False"/>
+        <field name="nota_validacion">Tabla 17 marcada [VALIDAR] en la documentación del squad.</field>
+    </record>
+    <record id="baja_09" model="pla.motivo_baja">
+        <field name="code">09</field><field name="name">FALLECIMIENTO</field>
+        <field name="validado" eval="False"/>
+        <field name="nota_validacion">Tabla 17 marcada [VALIDAR] en la documentación del squad.</field>
+    </record>
+
+    <!-- Planilla Tabla 21 - VALIDAR -->
+    <record id="susp_05" model="pla.tipo_suspension">
+        <field name="code">05</field><field name="name">S.P. LICENCIA SIN GOCE DE HABER</field>
+        <field name="tipo">SP</field><field name="validado" eval="False"/>
+        <field name="nota_validacion">Tabla 21 marcada [VALIDAR] en la documentación del squad.</field>
+    </record>
+    <record id="susp_07" model="pla.tipo_suspension">
+        <field name="code">07</field><field name="name">S.P. FALTA NO JUSTIFICADA</field>
+        <field name="tipo">SP</field><field name="validado" eval="False"/>
+        <field name="nota_validacion">Tabla 21 marcada [VALIDAR] en la documentación del squad.</field>
+    </record>
+    <record id="susp_20" model="pla.tipo_suspension">
+        <field name="code">20</field><field name="name">S.I. ENFERMEDAD O ACCIDENTE (PRIMEROS 20 DÍAS)</field>
+        <field name="tipo">SI</field><field name="validado" eval="False"/>
+        <field name="nota_validacion">Tabla 21 marcada [VALIDAR] en la documentación del squad.</field>
+    </record>
+    <record id="susp_21" model="pla.tipo_suspension">
+        <field name="code">21</field><field name="name">S.I. INCAPACIDAD TEMPORAL (SUBSIDIADO)</field>
+        <field name="tipo">SI</field><field name="validado" eval="False"/>
+        <field name="nota_validacion">Tabla 21 marcada [VALIDAR] en la documentación del squad.</field>
+    </record>
+    <record id="susp_23" model="pla.tipo_suspension">
+        <field name="code">23</field><field name="name">S.I. VACACIONES</field>
+        <field name="tipo">SI</field><field name="validado" eval="False"/>
+        <field name="nota_validacion">Tabla 21 marcada [VALIDAR] en la documentación del squad.</field>
+    </record>
+    <record id="susp_26" model="pla.tipo_suspension">
+        <field name="code">26</field><field name="name">S.I. LICENCIA CON GOCE DE HABER</field>
+        <field name="tipo">SI</field><field name="validado" eval="False"/>
+        <field name="nota_validacion">Tabla 21 marcada [VALIDAR] en la documentación del squad.</field>
+    </record>
+
+    <!-- Planilla Tabla 22: catálogo de referencia, sin cálculo en el MVP -->
+    <record id="conc_0105" model="pla.concepto">
+        <field name="code">0105</field><field name="name">TRABAJO EN SOBRETIEMPO (HORAS EXTRAS) 25%</field>
+        <field name="tipo_concepto">I</field><field name="afecto_essalud" eval="True"/>
+        <field name="afecto_onp" eval="True"/><field name="afecto_afp" eval="True"/>
+        <field name="afecto_quinta" eval="True"/>
+        <field name="nota_validacion">Catálogo de referencia Tabla 22; no genera cálculos en el MVP.</field>
+    </record>
+    <record id="conc_0106" model="pla.concepto">
+        <field name="code">0106</field><field name="name">TRABAJO EN SOBRETIEMPO (HORAS EXTRAS) 35%</field>
+        <field name="tipo_concepto">I</field><field name="afecto_essalud" eval="True"/>
+        <field name="afecto_onp" eval="True"/><field name="afecto_afp" eval="True"/>
+        <field name="afecto_quinta" eval="True"/>
+        <field name="nota_validacion">Catálogo de referencia Tabla 22; no genera cálculos en el MVP.</field>
+    </record>
+    <record id="conc_0118" model="pla.concepto">
+        <field name="code">0118</field><field name="name">REMUNERACIÓN VACACIONAL</field>
+        <field name="tipo_concepto">I</field><field name="afecto_essalud" eval="True"/>
+        <field name="afecto_onp" eval="True"/><field name="afecto_afp" eval="True"/>
+        <field name="afecto_quinta" eval="True"/>
+        <field name="nota_validacion">Catálogo de referencia Tabla 22; no genera cálculos en el MVP.</field>
+    </record>
+    <record id="conc_0121" model="pla.concepto">
+        <field name="code">0121</field><field name="name">REMUNERACIÓN O JORNAL BÁSICO</field>
+        <field name="tipo_concepto">I</field><field name="afecto_essalud" eval="True"/>
+        <field name="afecto_onp" eval="True"/><field name="afecto_afp" eval="True"/>
+        <field name="afecto_quinta" eval="True"/>
+        <field name="nota_validacion">Catálogo de referencia Tabla 22; no genera cálculos en el MVP.</field>
+    </record>
+    <record id="conc_0201" model="pla.concepto">
+        <field name="code">0201</field><field name="name">ASIGNACIÓN FAMILIAR</field>
+        <field name="tipo_concepto">I</field><field name="afecto_essalud" eval="True"/>
+        <field name="afecto_onp" eval="True"/><field name="afecto_afp" eval="True"/>
+        <field name="afecto_quinta" eval="True"/>
+        <field name="nota_validacion">Catálogo de referencia Tabla 22; no genera cálculos en el MVP.</field>
+    </record>
+    <record id="conc_0904" model="pla.concepto">
+        <field name="code">0904</field><field name="name">COMPENSACIÓN POR TIEMPO DE SERVICIOS</field>
+        <field name="tipo_concepto">I</field>
+        <field name="nota_validacion">Catálogo de referencia Tabla 22; no genera cálculos en el MVP.</field>
+    </record>
+    <record id="conc_0701" model="pla.concepto">
+        <field name="code">0701</field><field name="name">ADELANTO</field>
+        <field name="tipo_concepto">D</field>
+        <field name="nota_validacion">Catálogo de referencia Tabla 22; no genera cálculos en el MVP.</field>
+    </record>
+    <record id="conc_0704" model="pla.concepto">
+        <field name="code">0704</field><field name="name">TARDANZAS</field>
+        <field name="tipo_concepto">D</field>
+        <field name="nota_validacion">Catálogo de referencia Tabla 22; no genera cálculos en el MVP.</field>
+    </record>
+    <record id="conc_0705" model="pla.concepto">
+        <field name="code">0705</field><field name="name">INASISTENCIAS</field>
+        <field name="tipo_concepto">D</field>
+        <field name="nota_validacion">Catálogo de referencia Tabla 22; no genera cálculos en el MVP.</field>
+    </record>
+    <record id="conc_0601" model="pla.concepto">
+        <field name="code">0601</field><field name="name">SPP - COMISIÓN PORCENTUAL</field>
+        <field name="tipo_concepto">T</field>
+        <field name="nota_validacion">Catálogo de referencia Tabla 22; no genera cálculos en el MVP.</field>
+    </record>
+    <record id="conc_0605" model="pla.concepto">
+        <field name="code">0605</field><field name="name">RENTA QUINTA CATEGORÍA - RETENCIONES</field>
+        <field name="tipo_concepto">T</field>
+        <field name="nota_validacion">Catálogo de referencia Tabla 22; no genera cálculos en el MVP.</field>
+    </record>
+    <record id="conc_0606" model="pla.concepto">
+        <field name="code">0606</field><field name="name">SPP - PRIMA DE SEGURO</field>
+        <field name="tipo_concepto">T</field>
+        <field name="nota_validacion">Catálogo de referencia Tabla 22; no genera cálculos en el MVP.</field>
+    </record>
+    <record id="conc_0607" model="pla.concepto">
+        <field name="code">0607</field><field name="name">SISTEMA NACIONAL DE PENSIONES - DL 19990</field>
+        <field name="tipo_concepto">T</field>
+        <field name="nota_validacion">Catálogo de referencia Tabla 22; no genera cálculos en el MVP.</field>
+    </record>
+    <record id="conc_0608" model="pla.concepto">
+        <field name="code">0608</field><field name="name">SPP - APORTACIÓN OBLIGATORIA</field>
+        <field name="tipo_concepto">T</field>
+        <field name="nota_validacion">Catálogo de referencia Tabla 22; no genera cálculos en el MVP.</field>
+    </record>
+    <record id="conc_0804" model="pla.concepto">
+        <field name="code">0804</field><field name="name">ESSALUD (SEGURO REGULAR) - TRABAJADOR</field>
+        <field name="tipo_concepto">E</field>
+        <field name="nota_validacion">Catálogo de referencia Tabla 22; no genera cálculos en el MVP.</field>
+    </record>
+
+    <!-- Planilla Tabla 32 -->
+    <record id="rs_00" model="pla.regimen_salud">
+        <field name="code">00</field><field name="name">ESSALUD REGULAR (EXCLUSIVAMENTE)</field>
+    </record>
+    <record id="rs_01" model="pla.regimen_salud">
+        <field name="code">01</field><field name="name">ESSALUD REGULAR Y EPS/SERVICIOS PROPIOS</field>
+    </record>
+
+    <!-- PLE Tabla 3 -->
+    <record id="banco_02" model="pla.entidad_financiera">
+        <field name="code">02</field><field name="name">BANCO DE CRÉDITO DEL PERÚ</field>
+    </record>
+    <record id="banco_03" model="pla.entidad_financiera">
+        <field name="code">03</field><field name="name">BANCO INTERNACIONAL DEL PERÚ - INTERBANK</field>
+    </record>
+    <record id="banco_09" model="pla.entidad_financiera">
+        <field name="code">09</field><field name="name">SCOTIABANK PERÚ</field>
+    </record>
+    <record id="banco_11" model="pla.entidad_financiera">
+        <field name="code">11</field><field name="name">BBVA PERÚ (EX CONTINENTAL)</field>
+    </record>
+    <record id="banco_18" model="pla.entidad_financiera">
+        <field name="code">18</field><field name="name">BANCO DE LA NACIÓN</field>
+    </record>
+    <record id="banco_99" model="pla.entidad_financiera">
+        <field name="code">99</field><field name="name">OTROS / EFECTIVO</field>
+        <field name="nota_validacion">Código PLE '99' según SQL entregado; no implica pagos reales.</field>
+    </record>
+</odoo>

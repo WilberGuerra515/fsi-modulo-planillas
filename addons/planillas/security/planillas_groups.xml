@@ -1,0 +1,31 @@
+<odoo>
+    <!-- Perfiles definidos en los acuerdos D-10 y sección 5.1 del acta. -->
+
+    <record id="group_planillas_consulta" model="res.groups">
+        <field name="name">Planillas - Usuario de Consulta</field>
+        <field name="comment">Solo lectura de datos no sensibles.</field>
+    </record>
+
+    <record id="group_planillas_analista" model="res.groups">
+        <field name="name">Planillas - Analista de Planillas</field>
+        <field name="comment">Gestiona trabajadores, contratos, suspensiones y bajas.</field>
+        <field name="implied_ids" eval="[(4, ref('planillas.group_planillas_consulta'))]"/>
+    </record>
+
+    <record id="group_planillas_jefe" model="res.groups">
+        <field name="name">Planillas - Jefe de Personal</field>
+        <field name="comment">Además del analista, consulta datos de pago y catálogos de apoyo.</field>
+        <field name="implied_ids" eval="[(4, ref('planillas.group_planillas_analista'))]"/>
+    </record>
+
+    <record id="group_planillas_admin" model="res.groups">
+        <field name="name">Planillas - Administrador del ERP</field>
+        <field name="comment">Gestiona catálogos, usuarios, permisos y todos los datos del módulo.</field>
+        <field name="implied_ids" eval="[(4, ref('planillas.group_planillas_jefe'))]"/>
+    </record>
+
+    <!-- El administrador nativo de Odoo hereda el perfil administrador del módulo. -->
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('planillas.group_planillas_admin'))]"/>
+    </record>
+</odoo>
