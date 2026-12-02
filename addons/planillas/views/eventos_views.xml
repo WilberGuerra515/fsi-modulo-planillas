@@ -1,0 +1,244 @@
+<odoo>
+    <!-- Datos de pago: acceso restringido a Jefe/Administrador. -->
+    <record id="view_datos_pago_list" model="ir.ui.view">
+        <field name="name">pla.datos_pago.list</field>
+        <field name="model">pla.datos_pago</field>
+        <field name="arch" type="xml">
+            <list string="Datos de pago">
+                <field name="trabajador_id"/>
+                <field name="contrato_id"/>
+                <field name="periodicidad_id"/>
+                <field name="tipo_pago_id"/>
+                <field name="currency_id"/>
+                <field name="entidad_financiera_id" groups="planillas.group_planillas_jefe" optional="hide"/>
+                <field name="numero_cuenta" groups="planillas.group_planillas_jefe" optional="hide"/>
+                <field name="cci" groups="planillas.group_planillas_jefe" optional="hide"/>
+                <field name="activo" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_datos_pago_form" model="ir.ui.view">
+        <field name="name">pla.datos_pago.form</field>
+        <field name="model">pla.datos_pago</field>
+        <field name="arch" type="xml">
+            <form string="Datos de pago">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Contrato">
+                            <field name="company_id"/>
+                            <field name="contrato_id" domain="[('company_id', '=', company_id)]"/>
+                            <field name="trabajador_id" readonly="1"/>
+                            <field name="fecha_registro"/>
+                            <field name="activo"/>
+                        </group>
+                        <group string="Configuración de pago">
+                            <field name="periodicidad_id"/>
+                            <field name="tipo_pago_id"/>
+                            <field name="currency_id"/>
+                        </group>
+                    </group>
+                    <group string="Datos bancarios (confidenciales)" groups="planillas.group_planillas_jefe">
+                        <field name="entidad_financiera_id"/>
+                        <field name="numero_cuenta"/>
+                        <field name="cci"/>
+                        <p class="text-muted">
+                            No se realizan transferencias ni pagos bancarios en esta versión.
+                        </p>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_datos_pago_search" model="ir.ui.view">
+        <field name="name">pla.datos_pago.search</field>
+        <field name="model">pla.datos_pago</field>
+        <field name="arch" type="xml">
+            <search string="Buscar datos de pago">
+                <field name="trabajador_id"/>
+                <field name="contrato_id"/>
+                <field name="company_id"/>
+                <filter name="activos" string="Activos" domain="[('activo', '=', True)]"/>
+                <filter name="inactivos" string="Inactivos" domain="[('activo', '=', False)]"/>
+                <separator/>
+                <filter name="deposito" string="Depósito en cuenta" domain="[('tipo_pago_id.code', '=', '2')]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_empresa" string="Empresa" context="{'group_by': 'company_id'}"/>
+                    <filter name="group_tipo" string="Tipo de pago" context="{'group_by': 'tipo_pago_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_datos_pago" model="ir.actions.act_window">
+        <field name="name">Datos de pago</field>
+        <field name="res_model">pla.datos_pago</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_datos_pago_search"/>
+        <field name="help" type="html">
+            <p>Registre periodicidad, medio de pago y datos bancarios del contrato.</p>
+        </field>
+    </record>
+    <menuitem id="menu_datos_pago" name="Datos de pago" parent="menu_planillas_root"
+              action="action_datos_pago" sequence="30" groups="planillas.group_planillas_jefe"/>
+
+    <!-- Suspensiones -->
+    <record id="view_suspension_list" model="ir.ui.view">
+        <field name="name">pla.suspension.list</field>
+        <field name="model">pla.suspension</field>
+        <field name="arch" type="xml">
+            <list string="Suspensiones"
+                  decoration-success="estado == 'activa'"
+                  decoration-warning="estado == 'programada'"
+                  decoration-muted="estado == 'finalizada'">
+                <field name="trabajador_id"/>
+                <field name="tipo_suspension_id"/>
+                <field name="fecha_inicio"/>
+                <field name="fecha_fin"/>
+                <field name="estado"/>
+                <field name="company_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_suspension_form" model="ir.ui.view">
+        <field name="name">pla.suspension.form</field>
+        <field name="model">pla.suspension</field>
+        <field name="arch" type="xml">
+            <form string="Suspensión laboral">
+                <header>
+                    <field name="estado" widget="statusbar" readonly="1"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Trabajador">
+                            <field name="company_id"/>
+                            <field name="trabajador_id" domain="[('company_id', '=', company_id)]"/>
+                            <field name="tipo_suspension_id"/>
+                        </group>
+                        <group string="Período">
+                            <field name="fecha_inicio"/>
+                            <field name="fecha_fin"/>
+                        </group>
+                    </group>
+                    <group string="Observación">
+                        <field name="observacion" nolabel="1" placeholder="Detalle de la suspensión"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_suspension_search" model="ir.ui.view">
+        <field name="name">pla.suspension.search</field>
+        <field name="model">pla.suspension</field>
+        <field name="arch" type="xml">
+            <search string="Buscar suspensiones">
+                <field name="trabajador_id"/>
+                <field name="tipo_suspension_id"/>
+                <field name="company_id"/>
+                <filter name="activas" string="Activas" domain="[('estado', '=', 'activa')]"/>
+                <filter name="programadas" string="Programadas" domain="[('estado', '=', 'programada')]"/>
+                <filter name="finalizadas" string="Finalizadas" domain="[('estado', '=', 'finalizada')]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_trabajador" string="Trabajador" context="{'group_by': 'trabajador_id'}"/>
+                    <filter name="group_tipo" string="Tipo" context="{'group_by': 'tipo_suspension_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_suspension" model="ir.actions.act_window">
+        <field name="name">Suspensiones</field>
+        <field name="res_model">pla.suspension</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_suspension_search"/>
+    </record>
+    <menuitem id="menu_suspension" name="Suspensiones" parent="menu_planillas_root"
+              action="action_suspension" sequence="40"/>
+
+    <!-- Bajas -->
+    <record id="view_baja_list" model="ir.ui.view">
+        <field name="name">pla.baja.list</field>
+        <field name="model">pla.baja</field>
+        <field name="arch" type="xml">
+            <list string="Bajas"
+                  decoration-success="state == 'registrada'"
+                  decoration-muted="state == 'anulada'">
+                <field name="trabajador_id"/>
+                <field name="motivo_baja_id"/>
+                <field name="fecha_baja"/>
+                <field name="contrato_id" optional="hide"/>
+                <field name="state"/>
+                <field name="company_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_baja_form" model="ir.ui.view">
+        <field name="name">pla.baja.form</field>
+        <field name="model">pla.baja</field>
+        <field name="arch" type="xml">
+            <form string="Baja laboral">
+                <header>
+                    <button name="action_anular" type="object" string="Anular baja"
+                            icon="fa-undo" invisible="state == 'anulada'"
+                            confirm="¿Anular esta baja?"/>
+                    <field name="state" widget="statusbar" readonly="1"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Trabajador">
+                            <field name="company_id"/>
+                            <field name="trabajador_id" domain="[('company_id', '=', company_id)]"/>
+                            <field name="contrato_id" readonly="1"/>
+                        </group>
+                        <group string="Baja">
+                            <field name="motivo_baja_id"/>
+                            <field name="fecha_baja"/>
+                            <field name="fecha_anulacion" invisible="state != 'anulada'"/>
+                        </group>
+                    </group>
+                    <group string="Observación">
+                        <field name="observacion" nolabel="1" placeholder="Detalle de la baja"/>
+                    </group>
+                    <div class="alert alert-warning" role="status">
+                        Las Tablas 17 y 21 están pendientes de validación normativa.
+                        Revise la observación del catálogo antes de uso oficial.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_baja_search" model="ir.ui.view">
+        <field name="name">pla.baja.search</field>
+        <field name="model">pla.baja</field>
+        <field name="arch" type="xml">
+            <search string="Buscar bajas">
+                <field name="trabajador_id"/>
+                <field name="motivo_baja_id"/>
+                <field name="company_id"/>
+                <filter name="registradas" string="Registradas" domain="[('state', '=', 'registrada')]"/>
+                <filter name="anuladas" string="Anuladas" domain="[('state', '=', 'anulada')]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_trabajador" string="Trabajador" context="{'group_by': 'trabajador_id'}"/>
+                    <filter name="group_motivo" string="Motivo" context="{'group_by': 'motivo_baja_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_baja" model="ir.actions.act_window">
+        <field name="name">Bajas</field>
+        <field name="res_model">pla.baja</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_baja_search"/>
+    </record>
+    <menuitem id="menu_baja" name="Bajas" parent="menu_planillas_root"
+              action="action_baja" sequence="50"/>
+</odoo>

@@ -1,0 +1,120 @@
+<odoo>
+    <record id="view_contrato_list" model="ir.ui.view">
+        <field name="name">pla.contrato.list</field>
+        <field name="model">pla.contrato</field>
+        <field name="arch" type="xml">
+            <list string="Contratos"
+                  decoration-success="estado == 'vigente'"
+                  decoration-warning="estado == 'proximo'"
+                  decoration-danger="estado in ['vencido', 'finalizado']">
+                <field name="name"/>
+                <field name="trabajador_id"/>
+                <field name="tipo_contrato_id" optional="hide"/>
+                <field name="cargo"/>
+                <field name="fecha_inicio"/>
+                <field name="fecha_fin"/>
+                <field name="remuneracion_basica" groups="planillas.group_planillas_analista" optional="hide"/>
+                <field name="centro_costo_id" optional="hide"/>
+                <field name="estado"/>
+                <field name="company_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_contrato_form" model="ir.ui.view">
+        <field name="name">pla.contrato.form</field>
+        <field name="model">pla.contrato</field>
+        <field name="arch" type="xml">
+            <form string="Contrato">
+                <header>
+                    <button name="action_finalizar" type="object" string="Finalizar contrato"
+                            icon="fa-stop" invisible="finalizado"
+                            confirm="¿Finalizar este contrato? Se conservará en el historial."/>
+                    <field name="estado" widget="statusbar" readonly="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <notebook>
+                        <page string="Datos del contrato" name="datos">
+                            <group>
+                                <group string="Trabajador y empresa">
+                                    <field name="company_id"/>
+                                    <field name="trabajador_id"
+                                           domain="[('company_id', '=', company_id)]"/>
+                                    <field name="tipo_contrato_id"/>
+                                    <field name="cargo"/>
+                                </group>
+                                <group string="Vigencia">
+                                    <field name="fecha_inicio"/>
+                                    <field name="fecha_fin"/>
+                                    <field name="fecha_finalizacion_real" invisible="not finalizado"/>
+                                    <field name="finalizado" invisible="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Remuneración y centro de costos" name="remuneracion"
+                              groups="planillas.group_planillas_analista">
+                            <group>
+                                <group string="Remuneración">
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="remuneracion_basica"/>
+                                </group>
+                                <group string="Centro de costos">
+                                    <field name="centro_costo_id"/>
+                                </group>
+                            </group>
+                            <div class="alert alert-info" role="status">
+                                La remuneración es información confidencial. Los usuarios de
+                                consulta no pueden ver este campo.
+                            </div>
+                        </page>
+                        <page string="Observaciones" name="observaciones">
+                            <field name="observaciones" placeholder="Notas internas del contrato"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_contrato_search" model="ir.ui.view">
+        <field name="name">pla.contrato.search</field>
+        <field name="model">pla.contrato</field>
+        <field name="arch" type="xml">
+            <search string="Buscar contratos">
+                <field name="name" string="Contrato"/>
+                <field name="trabajador_id"/>
+                <field name="cargo"/>
+                <field name="company_id"/>
+                <filter name="vigentes" string="Vigentes" domain="[('estado', '=', 'vigente')]"/>
+                <filter name="proximos" string="Próximos a vencer (30 días)" domain="[('estado', '=', 'proximo')]"/>
+                <filter name="vencidos" string="Vencidos" domain="[('estado', '=', 'vencido')]"/>
+                <filter name="finalizados" string="Finalizados" domain="[('estado', '=', 'finalizado')]"/>
+                <separator/>
+                <filter name="programados" string="Programados" domain="[('estado', '=', 'programado')]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_empresa" string="Empresa" context="{'group_by': 'company_id'}"/>
+                    <filter name="group_trabajador" string="Trabajador" context="{'group_by': 'trabajador_id'}"/>
+                    <filter name="group_estado" string="Estado" context="{'group_by': 'estado'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_contrato" model="ir.actions.act_window">
+        <field name="name">Contratos</field>
+        <field name="res_model">pla.contrato</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_contrato_search"/>
+        <field name="context">{'search_default_vigentes': 1}</field>
+        <field name="help" type="html">
+            <p>Registre contratos, consulte el historial y finalice los que ya no estén vigentes.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_contrato" name="Contratos" parent="menu_planillas_root"
+              action="action_contrato" sequence="20"/>
+</odoo>

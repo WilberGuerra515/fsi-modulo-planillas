@@ -1,0 +1,99 @@
+<odoo>
+    <record id="view_dashboard_form" model="ir.ui.view">
+        <field name="name">pla.dashboard.form</field>
+        <field name="model">pla.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard de Planillas">
+                <sheet>
+                    <div class="fsi_dashboard">
+                        <div class="fsi_dashboard_header">
+                            <div>
+                                <h2>Dashboard de Planillas</h2>
+                                <p class="text-muted mb-0">
+                                    Indicadores de personal y contratos de la empresa seleccionada.
+                                </p>
+                            </div>
+                            <div class="fsi_dashboard_meta">
+                                <span class="text-muted">Última actualización:</span>
+                                <field name="fecha_calculo"/>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info" role="status">
+                            Los indicadores respetan la empresa activa en la barra superior de Odoo.
+                            Esta versión no calcula planillas, aportes ni impuestos.
+                        </div>
+
+                        <div class="row">
+                            <div class="col-12 col-md-6 col-xl-4">
+                                <button name="action_ver_total" type="object"
+                                        string="Ver todos los trabajadores"
+                                        class="fsi_card fsi_card_primary">
+                                    <span class="fsi_card_icon fa fa-users" title="Trabajadores"/>
+                                    <span class="fsi_card_value"><field name="total_trabajadores"/></span>
+                                    <span class="fsi_card_label">Total de trabajadores</span>
+                                    <span class="fsi_card_link">Ver listado</span>
+                                </button>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-4">
+                                <button name="action_ver_activos" type="object"
+                                        string="Ver trabajadores activos"
+                                        class="fsi_card fsi_card_success">
+                                    <span class="fsi_card_icon fa fa-check-circle" title="Activos"/>
+                                    <span class="fsi_card_value"><field name="trabajadores_activos"/></span>
+                                    <span class="fsi_card_label">Trabajadores activos</span>
+                                    <span class="fsi_card_link">Ver listado</span>
+                                </button>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-4">
+                                <button name="action_ver_bajas" type="object"
+                                        string="Ver trabajadores dados de baja"
+                                        class="fsi_card fsi_card_muted">
+                                    <span class="fsi_card_icon fa fa-user-times" title="Bajas"/>
+                                    <span class="fsi_card_value"><field name="trabajadores_baja"/></span>
+                                    <span class="fsi_card_label">Trabajadores dados de baja</span>
+                                    <span class="fsi_card_link">Ver listado</span>
+                                </button>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-4">
+                                <button name="action_ver_vigentes" type="object"
+                                        string="Ver contratos vigentes"
+                                        class="fsi_card fsi_card_info">
+                                    <span class="fsi_card_icon fa fa-file-text-o" title="Contratos"/>
+                                    <span class="fsi_card_value"><field name="contratos_vigentes"/></span>
+                                    <span class="fsi_card_label">Contratos vigentes</span>
+                                    <span class="fsi_card_link">Ver listado</span>
+                                </button>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-4">
+                                <button name="action_ver_proximos" type="object"
+                                        string="Ver contratos próximos a vencer"
+                                        class="fsi_card fsi_card_warning">
+                                    <span class="fsi_card_icon fa fa-clock-o" title="Próximos a vencer"/>
+                                    <span class="fsi_card_value"><field name="contratos_proximos"/></span>
+                                    <span class="fsi_card_label">Contratos próximos a vencer</span>
+                                    <span class="fsi_card_link">Ver listado</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_dashboard" model="ir.actions.act_window">
+        <field name="name">Dashboard</field>
+        <field name="res_model">pla.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_dashboard_form"/>
+        <field name="target">inline</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p>Indicadores de personal y contratos, con acceso rápido a los listados.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_dashboard" name="Dashboard" parent="menu_planillas_root"
+              action="action_dashboard" sequence="5"/>
+</odoo>
