@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validacion-estatica:
+    name: Validación estática
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ejecutar scripts/validar_estatico.py
+        run: python scripts/validar_estatico.py
+
+  pruebas-odoo:
+    name: Pruebas ORM (Odoo 18 + PostgreSQL 16)
+    runs-on: ubuntu-latest
+    needs: validacion-estatica
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar .env de CI
+        # Credenciales efímeras: la base solo vive durante el job.
+        run: |
+          cp .env.example .env
+          sed -i "s/cambiar_password_local/ci_${{ github.run_id }}/" .env
+
+      - name: Construir imagen de Odoo
+        run: docker compose build odoo
+
+      - name: Levantar PostgreSQL
+        run: docker compose up -d --wait db
+
+      - name: Instalar el módulo y ejecutar pruebas
+        run: |
+          docker compose run --rm -T odoo \
+            -d fsi_ci -i planillas \
+            --test-enable --test-tags /planillas \
+            --stop-after-init 2>&1 | tee odoo-tests.log
+
+      - name: Verificar resultado
+        # Odoo no siempre termina con código distinto de cero si una prueba falla.
+        run: |
+          grep -E "odoo.tests.result: 0 failed, 0 error\(s\)" odoo-tests.log \
+            || { grep -E "FAIL:|ERROR: |tests.result" odoo-tests.log; exit 1; }
+
+      - name: Guardar log de pruebas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: odoo-tests-log
+          path: odoo-tests.log
+
+      - name: Apagar contenedores
+        if: always()
+        run: docker compose down -v
