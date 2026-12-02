@@ -1,5 +1,6 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.osv import expression
 
 
 class DatosPago(models.Model):
@@ -161,7 +162,9 @@ class Suspension(models.Model):
             "finalizada": [("fecha_fin", "<", hoy)],
         }
         dominio = dominios[value]
-        return ["!", dominio] if operator == "!=" else dominio
+        if operator == "!=":
+            return ["!"] + expression.normalize_domain(dominio)
+        return dominio
 
     @api.constrains("fecha_inicio", "fecha_fin")
     def _check_fechas(self):

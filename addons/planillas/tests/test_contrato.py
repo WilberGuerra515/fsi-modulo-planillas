@@ -40,3 +40,16 @@ class TestContrato(PlanillasCommon):
         )
         encontrados = self.env["pla.contrato"].search([("estado", "=", "proximo")])
         self.assertIn(contrato, encontrados)
+
+    def test_buscar_estado_distinto(self):
+        trabajador = self.crear_trabajador(numero="77777705")
+        hoy = fields.Date.today()
+        contrato = self.crear_contrato(
+            trabajador,
+            fecha_inicio=hoy,
+            fecha_fin=hoy + timedelta(days=10),
+            tipo_contrato_id=self.tipo_plazo_fijo.id,
+        )
+        Contrato = self.env["pla.contrato"]
+        self.assertIn(contrato, Contrato.search([("estado", "!=", "finalizado")]))
+        self.assertNotIn(contrato, Contrato.search([("estado", "!=", "proximo")]))
