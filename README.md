@@ -1,5 +1,7 @@
 # FSI-Planilla
 
+[![CI](https://github.com/WilberGuerra515/fsi-modulo-planillas/actions/workflows/ci.yml/badge.svg)](https://github.com/WilberGuerra515/fsi-modulo-planillas/actions/workflows/ci.yml)
+
 Sistema de Gestión de Personal y Planillas desarrollado para el proyecto de
 Ingeniería de Sistemas de la Universidad Nacional de San Agustín de Arequipa
 (UNSA).
@@ -45,10 +47,11 @@ problemas: [`docs/instalacion.md`](docs/instalacion.md).
 
 - [Análisis de la documentación entregada](docs/analisis_documentacion.md)
 - [Arquitectura](docs/arquitectura.md)
-- Catálogos SUNAT (documento pendiente de incorporación)
+- [Catálogos SUNAT](docs/catalogos_sunat.md)
 - [Seguridad y multiempresa](docs/seguridad.md)
 - [Instalación](docs/instalacion.md)
-- Pruebas y evidencia (documento pendiente de incorporación)
+- [Pruebas y evidencia](docs/pruebas.md)
+- [Integración continua (DevOps)](docs/devops.md)
 - [Mejoras futuras](docs/roadmap.md)
 
 ## Estructura principal
