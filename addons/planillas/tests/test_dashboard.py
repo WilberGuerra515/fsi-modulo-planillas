@@ -100,3 +100,26 @@ class TestDashboard(PlanillasCommon):
         )
 
         self.assertEqual(dashboard.total_trabajadores, 2)
+
+    def test_vista_y_acciones_para_consulta(self):
+        usuario = self.crear_usuario(
+            "dashboard_consulta", ["planillas.group_planillas_consulta"], self.company_a
+        )
+        self.crear_trabajador(self.company_a, "66666603")
+        dashboard = self.env["pla.dashboard"].with_user(usuario).create({})
+
+        vista = dashboard.get_views([(self.env.ref("planillas.view_dashboard_form").id, "form")])
+        campos = vista["models"]["pla.dashboard"]["fields"]
+        for campo in (
+            "total_trabajadores", "trabajadores_activos", "trabajadores_baja",
+            "contratos_vigentes", "contratos_proximos", "fecha_calculo",
+        ):
+            self.assertIn(campo, campos)
+
+        self.assertEqual(dashboard.total_trabajadores, 1)
+        for metodo in (
+            "action_ver_total", "action_ver_activos", "action_ver_bajas",
+            "action_ver_vigentes", "action_ver_proximos",
+        ):
+            action = getattr(dashboard, metodo)()
+            self.env[action["res_model"]].with_user(usuario).search(action["domain"])

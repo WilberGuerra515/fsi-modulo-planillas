@@ -2,6 +2,7 @@ from datetime import date, timedelta
 
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.osv import expression
 
 DIAS_PROXIMO_VENCIMIENTO = 30
 
@@ -158,7 +159,7 @@ class Contrato(models.Model):
         else:
             raise ValidationError(_("Estado de contrato desconocido: %s") % value)
         if negar:
-            return ["!"] + [domain]
+            return ["!"] + expression.normalize_domain(domain)
         return domain
 
     @api.constrains("fecha_inicio", "fecha_fin", "fecha_finalizacion_real")
