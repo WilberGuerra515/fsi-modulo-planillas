@@ -1,0 +1,67 @@
+.fsi_integracion {
+    .fsi_entradas {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        @media (max-width: 650px) { grid-template-columns: 1fr; }
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+    .fsi_entrada {
+        --acento: #244b73;
+        &:last-child { --acento: #11695f; }
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        white-space: normal;
+        gap: .85rem;
+        background: white;
+        color: #4a5b70;
+        border: 1px solid #dfe5ec;
+        border-top: 4px solid var(--acento);
+        border-radius: 10px;
+        padding: 1.5rem;
+        &:hover, &:focus-visible {
+            border-color: var(--acento);
+            box-shadow: 0 4px 12px rgba(23, 50, 79, .12);
+        }
+        > i { font-size: 2rem; color: var(--acento); }
+        strong { color: #17324f; font-size: 1.25rem; }
+        b { color: var(--acento); margin-top: auto; }
+    }
+    section, .fsi_tabla {
+        border: 1px solid #dfe5ec;
+        border-radius: 8px;
+    }
+    section {
+        padding: 1rem;
+        border-top: 3px solid #244b73;
+        > .o_field_widget { display: block; width: 100%; margin-bottom: .75rem; }
+    }
+    h5, summary { color: #17324f; }
+    summary { cursor: pointer; }
+    .fsi_totales {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: .5rem;
+        div {
+            background: #edf3fa;
+            color: #4a5b70;
+            padding: .75rem;
+            border-radius: 6px;
+        }
+        strong {
+            color: #17324f;
+            display: block;
+            font-size: 1.25rem;
+        }
+    }
+    .fsi_tabla {
+        max-height: 40vh;
+        overflow: auto;
+        th { position: sticky; top: 0; background: #17324f; color: white; }
+        td, th { padding: .7rem; vertical-align: middle; white-space: nowrap; }
+    }
+    .fsi_resultados input { max-width: 340px; }
+    .font-monospace { max-height: 35vh; overflow: auto; }
+}

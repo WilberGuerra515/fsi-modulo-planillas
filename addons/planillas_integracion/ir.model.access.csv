@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_integracion_jefe,Integración ERP,model_pla_integracion,planillas.group_planillas_jefe,1,1,1,1
+access_resumen_jefe,Asistencia importada,model_pla_asistencia_periodo,planillas.group_planillas_jefe,1,0,0,0

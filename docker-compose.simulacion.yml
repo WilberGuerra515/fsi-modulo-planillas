@@ -1,0 +1,14 @@
+services:
+  odoo:
+    environment:
+      ASISTENCIA_URL: ${ASISTENCIA_URL:-http://simulador:8080}
+      ACTIVOS_URL: ${ACTIVOS_URL:-http://simulador:8080}
+  simulador:
+    image: python:3.12-alpine
+    command: python -u /app/servidor.py
+    volumes:
+      - ./simulacion:/app:ro
+    networks:
+      - fsi
+    ports:
+      - "127.0.0.1:8080:8080"

@@ -1,0 +1,93 @@
+<odoo>
+    <record id="regla_resumen_empresa" model="ir.rule">
+        <field name="name">Asistencias importadas · Empresas habilitadas</field>
+        <field name="model_id" ref="model_pla_asistencia_periodo"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="vista_integracion" model="ir.ui.view">
+        <field name="name">pla.integracion.form</field>
+        <field name="model">pla.integracion</field>
+        <field name="arch" type="xml">
+            <form string="Integración ERP">
+                <div class="fsi_integracion">
+                    <div class="mb-3 fw-bold">
+                        <i class="fa fa-building-o me-2" title="Empresa"/>
+                        <field name="company_id" options="{'no_open': True}"/>
+                    </div>
+                    <field name="seccion" invisible="1"/>
+                    <div invisible="seccion != 'inicio'">
+                        <h3>¿Qué integración quieres probar?</h3>
+                        <p class="text-muted mb-4">Elige un módulo para ver qué información solicita o entrega Planillas.</p>
+                        <div class="fsi_entradas">
+                            <button type="object" name="action_asistencia" class="fsi_entrada">
+                                <i class="fa fa-calendar-check-o" title="Asistencia"/>
+                                <strong>Control de Asistencia</strong>
+                                <span>Planillas solicita los datos del mes y guarda el resumen de cada empleado.</span>
+                                <b>Importar asistencia <i class="fa fa-arrow-right" title="Abrir asistencia"/></b>
+                            </button>
+                            <button type="object" name="action_directorio" class="fsi_entrada">
+                                <i class="fa fa-laptop" title="Activos"/>
+                                <strong>Activos Fijos</strong>
+                                <span>Activos Fijos consulta el maestro de Planillas para identificar a un custodio.</span>
+                                <b>Consultar empleado <i class="fa fa-arrow-right" title="Abrir activos"/></b>
+                            </button>
+                        </div>
+                    </div>
+                    <section invisible="seccion != 'asistencia'" class="mb-3">
+                        <h5>Planillas → Control de Asistencia</h5>
+                        <p>Solicita un periodo cerrado para guardar sus datos en Planillas. Una nueva solicitud actualiza los registros existentes.</p>
+                        <div class="d-flex align-items-end flex-wrap gap-2">
+                            <div>
+                                <label for="periodo" class="d-block"/>
+                                <field name="periodo" placeholder="202601" class="mb-0"/>
+                            </div>
+                            <button name="action_resumen" type="object" string="Solicitar y guardar"
+                                    class="btn-primary" icon="fa-download"/>
+                            <button name="action_guardados" type="object" string="Ver guardados"
+                                    class="btn-secondary" icon="fa-database"/>
+                        </div>
+                        <small class="d-block mt-2 text-muted">Simulación: 202601 cerrado · 202602 abierto</small>
+                    </section>
+                    <div invisible="seccion != 'activos'">
+                        <field name="company_id" widget="fsi_cliente_activos" class="w-100"/>
+                    </div>
+                    <field name="resultado" invisible="1"/>
+                    <field name="panel" widget="fsi_resultados" class="w-100" invisible="not resultado"/>
+                    <details invisible="not detalle" class="mt-3">
+                        <summary>Detalle técnico · Solicitud y respuesta JSON</summary>
+                        <field name="detalle" class="font-monospace w-100 mt-2" nolabel="1"/>
+                    </details>
+                    <details class="mt-4" invisible="seccion == 'inicio'">
+                        <summary>Pruebas complementarias · Sincronización y bajas</summary>
+                        <group class="mt-3">
+                            <field name="trabajador_id" domain="[('company_id', '=', company_id)]"
+                                   placeholder="Selecciona un trabajador" context="{'active_test': False}"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                            <field name="establecimiento"/>
+                            <field name="centro"/>
+                        </group>
+                        <div class="d-flex gap-2 flex-wrap" invisible="not trabajador_id">
+                            <button name="action_sincronizar" type="object" string="Sincronizar maestro y cese"
+                                    class="btn-secondary" icon="fa-refresh"/>
+                            <button name="action_activos" type="object" string="Consultar bienes"
+                                    class="btn-secondary" icon="fa-search" invisible="seccion != 'activos'"/>
+                        </div>
+                    </details>
+                </div>
+                <footer>
+                    <button name="action_inicio" type="object" string="Volver a Integración ERP"
+                            class="btn-primary" icon="fa-arrow-left" invisible="seccion == 'inicio'"/>
+                    <button special="cancel" string="Cerrar" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="accion_integracion" model="ir.actions.act_window">
+        <field name="name">Integración ERP</field>
+        <field name="res_model">pla.integracion</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_integracion" name="Integración ERP" parent="planillas.menu_planillas_root"
+              action="accion_integracion" groups="planillas.group_planillas_jefe" sequence="80"/>
+</odoo>

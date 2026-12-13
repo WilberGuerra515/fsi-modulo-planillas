@@ -1,0 +1,123 @@
+<templates xml:space="preserve">
+    <t t-name="planillas_integracion.ClienteActivos">
+        <section>
+            <h5>Activos Fijos → Planillas</h5>
+            <p>Simula la consulta de un custodio directamente en el maestro de personal.</p>
+            <div class="d-flex gap-2 flex-wrap">
+                <select t-model="state.criterio" t-on-change="limpiar" class="form-select w-auto"
+                        aria-label="Buscar por" t-att-disabled="state.cargando">
+                    <option value="numero_documento">Documento</option>
+                    <option value="trabajador_id">ID de trabajador</option>
+                </select>
+                <input t-model="state.valor" t-on-input="limpiar" t-on-keydown="tecla"
+                       type="text" maxlength="15" class="form-control w-auto flex-grow-1"
+                       aria-label="Identificador del empleado" t-att-disabled="state.cargando"
+                       t-att-placeholder="state.criterio === 'numero_documento' ? 'Número de documento' : 'ID de trabajador'"/>
+                <button type="button" class="btn btn-primary" t-on-click="consultar"
+                        t-att-disabled="state.cargando || !state.valor.trim()">
+                    <i class="fa fa-search me-2"/>
+                    <t t-esc="state.cargando ? 'Consultando…' : 'Consultar en Planillas'"/>
+                </button>
+            </div>
+        </section>
+        <div t-if="state.error" class="alert alert-warning mt-3" role="alert" t-esc="state.error"/>
+        <t t-set="e" t-value="state.empleado"/>
+        <section t-if="e" class="mt-3" aria-live="polite">
+            <div class="d-flex gap-2 align-items-center flex-wrap mb-3">
+                <h4 class="mb-0" t-esc="e.nombre"/>
+                <span t-att-class="e.fecha_cese ? 'badge text-bg-warning' : 'badge text-bg-success'"
+                      t-esc="e.fecha_cese ? 'Cese registrado' : 'Sin cese registrado'"/>
+            </div>
+            <dl class="row mb-0">
+                <dt class="col-sm-3">ID de trabajador</dt><dd class="col-sm-3" t-esc="e.trabajador_id"/>
+                <dt class="col-sm-3">Empresa ID</dt><dd class="col-sm-3" t-esc="e.empresa_id"/>
+                <dt class="col-sm-3">Documento</dt><dd class="col-sm-3" t-esc="e.numero_documento"/>
+                <dt class="col-sm-3">Tipo SUNAT</dt><dd class="col-sm-3" t-esc="e.tipo_documento"/>
+                <dt class="col-sm-3">Área ID</dt><dd class="col-sm-3" t-esc="e.area_id || 'Sin asignar'"/>
+                <dt class="col-sm-3">Fecha de cese</dt><dd class="col-sm-3" t-esc="e.fecha_cese || '—'"/>
+            </dl>
+        </section>
+        <details class="mt-3" t-if="state.traza">
+            <summary>Detalle técnico · Consulta de Activos Fijos y respuesta de Planillas</summary>
+            <pre class="mt-2" t-esc="state.traza"/>
+        </details>
+    </t>
+    <t t-name="planillas_integracion.Resultados">
+        <t t-set="p" t-value="panel"/>
+        <t t-set="mensaje" t-value="props.record.data.resultado"/>
+        <div t-if="p" class="fsi_resultados">
+            <t t-if="p.tipo === 'asistencia'">
+                <div class="d-flex align-items-center gap-2 mb-3 flex-wrap">
+                    <h5 class="mb-0">Asistencia · <t t-esc="p.periodo.slice(4)"/>/<t t-esc="p.periodo.slice(0,4)"/></h5>
+                    <span class="badge text-bg-success" t-esc="mensaje"/>
+                </div>
+                <t t-if="p.filas.length">
+                    <div class="fsi_totales mb-3">
+                        <div>Trabajadores<strong t-esc="p.filas.length"/></div>
+                        <div>Días trabajados<strong t-esc="p.totales.dias_trabajados"/></div>
+                        <div>Faltas<strong t-esc="p.totales.dias_falta"/></div>
+                        <div>Tardanza<strong t-esc="duracion(p.totales.min_tardanza)"/></div>
+                        <div>Horas extra<strong t-esc="duracion(p.totales.min_extra)"/></div>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                        <input class="form-control" type="search" aria-label="Buscar trabajador o centro de costo"
+                               placeholder="Buscar trabajador o centro de costo" t-model="state.buscar"/>
+                        <span class="text-muted text-nowrap"><t t-esc="filas.length"/> de <t t-esc="p.filas.length"/></span>
+                    </div>
+                    <div class="fsi_tabla">
+                        <table class="table table-hover mb-0 text-end">
+                            <thead><tr>
+                                <th class="text-start">Trabajador / Centro de costo</th>
+                                <th>Días trabajados</th><th>Faltas</th><th>Tardanzas</th>
+                                <th>Tiempo extra</th><th>Vacaciones</th>
+                            </tr></thead>
+                            <tbody>
+                                <tr t-foreach="filas" t-as="f" t-key="f.trabajador_id">
+                                    <td class="text-start">
+                                        <details>
+                                            <summary><strong t-esc="f.nombre"/></summary>
+                                            <div class="py-2 text-wrap">
+                                                Días laborables: <t t-esc="f.dias_laborables"/> ·
+                                                Tiempo trabajado: <t t-esc="duracion(f.min_trabajados)"/><br/>
+                                                Faltas justificadas: <t t-esc="f.dias_falta_just"/> ·
+                                                Días de permiso: <t t-esc="f.dias_permiso"/> ·
+                                                Descanso médico: <t t-esc="f.dias_desc_medico"/> días
+                                            </div>
+                                        </details>
+                                        <small class="text-muted" t-esc="f.centro"/>
+                                    </td>
+                                    <td t-esc="f.dias_trabajados"/>
+                                    <td><span t-att-class="f.dias_falta ? 'badge text-bg-warning' : ''" t-esc="f.dias_falta"/></td>
+                                    <td><t t-esc="f.num_tardanzas"/> · <t t-esc="f.min_tardanza"/> min</td>
+                                    <td t-esc="duracion(f.min_extra)"/>
+                                    <td t-esc="f.dias_vacaciones"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-if="!filas.length" class="text-muted text-center my-3">Sin coincidencias para esta búsqueda.</p>
+                    </div>
+                </t>
+                <p t-else="">No hay registros de asistencia en este periodo para la empresa seleccionada.</p>
+            </t>
+            <t t-elif="p.tipo === 'activos'">
+                <h5>Activos asignados · <t t-esc="p.filas.length"/></h5>
+                <p><strong t-esc="p.nombre"/> · Documento <t t-esc="p.documento"/></p>
+                <div t-att-class="p.filas.length ? 'alert alert-warning' : 'alert alert-success'" t-esc="mensaje"/>
+                <div t-if="p.filas.length" class="fsi_tabla">
+                    <table class="table mb-0">
+                        <thead><tr><th>ID</th><th>Código patrimonial</th><th>Descripción</th><th>Situación</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="p.filas" t-as="bien" t-key="bien.activo_fijo_id">
+                                <td t-esc="bien.activo_fijo_id"/>
+                                <td class="fw-bold" t-esc="bien.codigo_patrimonial"/>
+                                <td t-esc="bien.descripcion"/>
+                                <td><span class="badge text-bg-info">En uso</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+            <div t-else="" t-att-class="p.error ? 'alert alert-warning' : 'alert alert-success'" t-esc="mensaje"/>
+        </div>
+    </t>
+</templates>
